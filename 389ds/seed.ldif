@@ -1,0 +1,62 @@
+# Base fixture for live tests. The suffix entry dc=example,dc=org is created
+# by dscreate (create_suffix_entry = True); everything below is added here.
+# userPassword values are plain text; 389ds hashes them on add.
+
+dn: ou=people,dc=example,dc=org
+objectClass: top
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=example,dc=org
+objectClass: top
+objectClass: organizationalUnit
+ou: groups
+
+dn: ou=bulk,dc=example,dc=org
+objectClass: top
+objectClass: organizationalUnit
+ou: bulk
+description: Filled by ds-test.sh seed-bulk for paging and sorting tests
+
+dn: uid=cbailey,ou=people,dc=example,dc=org
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: cbailey
+cn: Crawshay Bailey
+givenName: Crawshay
+sn: Bailey
+mail: cbailey@example.org
+userPassword: bailey-secret
+
+dn: uid=ppeople,ou=people,dc=example,dc=org
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: ppeople
+cn: Pleaser People
+givenName: Pleaser
+sn: People
+mail: ppeople@example.org
+userPassword: people-secret
+
+dn: uid=amueller,ou=people,dc=example,dc=org
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: amueller
+cn: Anna Mueller
+givenName: Anna
+sn: Mueller
+mail: amueller@example.org
+userPassword: mueller-secret
+
+dn: cn=staff,ou=groups,dc=example,dc=org
+objectClass: top
+objectClass: groupOfNames
+cn: staff
+member: uid=cbailey,ou=people,dc=example,dc=org
+member: uid=ppeople,ou=people,dc=example,dc=org
